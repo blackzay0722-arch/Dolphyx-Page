@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dolphyx - Intelligent Learning</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#136dec",
+              "background-light": "#fbfbfd",
+              "background-dark": "#000000",
+              "card-light": "#ffffff",
+              "card-dark": "#1d1d1f",
+              "text-primary-light": "#1d1d1f",
+              "text-secondary-light": "#86868b",
+              "text-primary-dark": "#f5f5f7",
+              "text-secondary-dark": "#a1a1a6",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem", 
+              "lg": "0.75rem", 
+              "xl": "1rem", 
+              "2xl": "1.5rem",
+              "3xl": "2rem",
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-helper-font-smoothing: grayscale;
+        }
+        .glass-nav {
+            background-color: rgba(251, 251, 253, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+        }
+        .dark .glass-nav {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d1d6;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #424245;
+        }
+        .perspective-lg {
+            perspective: 2000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+        .mockup-shadow {
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.15), 0 30px 60px -30px rgba(0,0,0,0.2);
+        }
+        .mockup-shadow-lg {
+            box-shadow: 0 60px 120px -10px rgba(0,0,0,0.25), 0 40px 80px -20px rgba(0,0,0,0.3);
+        }
+        .dark .mockup-shadow {
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.5), 0 30px 60px -30px rgba(0,0,0,0.6);
+        }
+        .dark .mockup-shadow-lg {
+            box-shadow: 0 60px 120px -10px rgba(0,0,0,0.6), 0 40px 80px -20px rgba(0,0,0,0.7);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-primary-light dark:text-text-primary-dark overflow-x-hidden selection:bg-primary/30 selection:text-primary">
+<nav class="fixed top-0 left-0 right-0 z-50 w-full border-b border-gray-200/50 dark:border-gray-800/50 glass-nav transition-all duration-300">
+<div class="max-w-[980px] mx-auto px-4 sm:px-6 h-12 flex items-center justify-between">
+<div class="flex items-center gap-2 cursor-pointer transition-opacity hover:opacity-80">
+<div class="text-text-primary-light dark:text-white">
+<span class="material-symbols-outlined text-[24px]">school</span>
+</div>
+<span class="font-semibold text-lg tracking-tight">Dolphyx</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-xs text-text-primary-light/80 dark:text-text-primary-dark/80 hover:text-primary dark:hover:text-primary transition-colors" href="#">Features</a>
+<a class="text-xs text-text-primary-light/80 dark:text-text-primary-dark/80 hover:text-primary dark:hover:text-primary transition-colors" href="#">Pricing</a>
+<a class="text-xs text-text-primary-light/80 dark:text-text-primary-dark/80 hover:text-primary dark:hover:text-primary transition-colors" href="#">About</a>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white text-xs font-medium px-3 py-1.5 rounded-full transition-all active:scale-95">
+                Get Started
+            </button>
+</div>
+</nav>
+<main class="pt-12">
+<section class="relative pt-24 pb-12 md:pt-32 md:pb-16 px-4 overflow-hidden">
+<div class="max-w-[980px] mx-auto text-center flex flex-col items-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 mb-8">
+<span class="text-[10px] font-semibold uppercase tracking-wider text-text-secondary-light dark:text-text-secondary-dark">New Release</span>
+<span class="text-[10px] text-primary font-medium">Dolphyx 2.0 is here →</span>
+</div>
+<h1 class="text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tight text-text-primary-light dark:text-text-primary-dark mb-6 max-w-4xl mx-auto leading-[1.05]">
+                    Intelligent learning.<br/>
+<span class="text-text-secondary-light dark:text-text-secondary-dark">Simplified.</span>
+</h1>
+<p class="text-lg md:text-xl md:leading-relaxed text-text-secondary-light dark:text-text-secondary-dark max-w-2xl mx-auto font-medium mb-10">
+                    Dolphyx uses advanced AI to instantly generate curriculum-aligned exercises for Math, Science, and Literature.
+                </p>
+<div class="flex flex-col sm:flex-row items-center gap-4 justify-center w-full">
+<button class="bg-primary hover:bg-primary/90 text-white text-base font-medium px-8 py-3 rounded-full transition-all hover:scale-105 active:scale-95 min-w-[160px]">
+                        Start Generating Free
+                    </button>
+<button class="text-primary hover:text-primary/80 text-base font-medium flex items-center gap-1 group transition-colors px-6 py-3">
+                        Watch the film 
+                        <span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">play_circle</span>
+</button>
+</div>
+</div>
+</section>
+<section class="py-12 md:py-24 overflow-hidden bg-gray-50/50 dark:bg-white/5 relative">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-white/50 dark:to-black/50 pointer-events-none"></div>
+<div class="max-w-[1200px] mx-auto px-4 sm:px-6 relative z-10">
+<div class="flex flex-col items-center mb-16">
+<span class="text-primary font-semibold text-sm mb-4 tracking-wide uppercase">See how it works</span>
+<h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-center">A unified workflow for modern educators.</h2>
+</div>
+<div class="relative h-[600px] md:h-[750px] w-full perspective-lg flex justify-center items-center">
+<div class="absolute w-full max-w-2xl bg-white dark:bg-gray-900 rounded-2xl border border-gray-200/50 dark:border-white/10 mockup-shadow overflow-hidden transform -translate-x-48 translate-y-16 rotate-[-8deg] -skew-y-2 z-10 transition-transform duration-500 hover:scale-[1.02] opacity-80 hover:opacity-100 hover:z-30 blur-[1px] hover:blur-0">
+<div class="h-8 bg-gray-50/50 dark:bg-white/5 border-b border-gray-200 dark:border-white/5 flex items-center px-4 gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-red-400/50"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-yellow-400/50"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-green-400/50"></div>
+<div class="ml-4 h-3 w-32 bg-gray-200 dark:bg-white/10 rounded-full"></div>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex items-center justify-between mb-4">
+<div class="h-6 w-32 bg-primary/10 rounded-lg"></div>
+<div class="h-6 w-20 bg-green-500/10 rounded-lg"></div>
+</div>
+<div class="space-y-2">
+<div class="h-3 w-full bg-gray-100 dark:bg-white/5 rounded"></div>
+<div class="h-3 w-5/6 bg-gray-100 dark:bg-white/5 rounded"></div>
+<div class="h-3 w-4/6 bg-gray-100 dark:bg-white/5 rounded"></div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-6">
+<div class="h-24 bg-gray-50 dark:bg-white/5 rounded-xl border border-gray-200 dark:border-white/5"></div>
+<div class="h-24 bg-gray-50 dark:bg-white/5 rounded-xl border border-gray-200 dark:border-white/5"></div>
+</div>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-light/20 to-transparent pointer-events-none"></div>
+</div>
+<div class="absolute w-full max-w-2xl bg-white dark:bg-gray-900 rounded-2xl border border-gray-200/50 dark:border-white/10 mockup-shadow overflow-hidden transform translate-y-8 translate-x-32 rotate-6 skew-y-1 z-0 opacity-60 scale-95 transition-transform duration-500 hover:z-30 hover:opacity-100 hover:scale-[1.02] blur-[2px] hover:blur-0">
+<div class="h-8 bg-gray-50/50 dark:bg-white/5 border-b border-gray-200 dark:border-white/5 flex items-center px-4 gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-gray-300"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-gray-300"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-gray-300"></div>
+</div>
+<div class="p-8">
+<div class="flex gap-8">
+<div class="w-16 space-y-4">
+<div class="h-8 w-8 bg-gray-100 dark:bg-white/10 rounded-lg mx-auto"></div>
+<div class="h-8 w-8 bg-gray-100 dark:bg-white/10 rounded-lg mx-auto"></div>
+<div class="h-8 w-8 bg-gray-100 dark:bg-white/10 rounded-lg mx-auto"></div>
+</div>
+<div class="flex-1 space-y-6">
+<div class="h-8 w-48 bg-gray-100 dark:bg-white/10 rounded-lg"></div>
+<div class="grid grid-cols-3 gap-4">
+<div class="h-32 bg-gray-100 dark:bg-white/10 rounded-xl"></div>
+<div class="h-32 bg-gray-100 dark:bg-white/10 rounded-xl"></div>
+<div class="h-32 bg-gray-100 dark:bg-white/10 rounded-xl"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute w-full max-w-3xl bg-white/90 dark:bg-gray-900/90 backdrop-blur-2xl rounded-2xl border border-white/50 dark:border-white/20 mockup-shadow-lg shadow-2xl shadow-primary/10 overflow-hidden transform translate-x-0 -translate-y-6 rotate-0 z-20 transition-transform duration-500 hover:scale-[1.02] group">
+<div class="h-12 bg-white/50 dark:bg-white/5 border-b border-gray-200/30 dark:border-white/10 flex items-center px-4 gap-1.5">
+<div class="w-3 h-3 rounded-full bg-red-400"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+<div class="w-3 h-3 rounded-full bg-green-400"></div>
+<div class="mx-auto flex items-center gap-2 bg-gray-200/50 dark:bg-white/10 px-4 py-1.5 rounded-md text-[11px] font-medium text-text-secondary-light dark:text-text-secondary-dark min-w-[300px] justify-center text-center">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                        dolphyx.com/generator
+                    </div>
+</div>
+<div class="p-10 flex flex-col gap-8">
+<div class="space-y-3">
+<div class="h-4 w-1/4 bg-primary/20 rounded-full mb-4"></div>
+<div class="h-14 w-full bg-gray-50 dark:bg-white/5 rounded-2xl border border-gray-200 dark:border-white/10 flex items-center px-6 text-base text-text-secondary-light shadow-inner">
+                            Enter topic, e.g. "Laws of Thermodynamics"
+                        </div>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="p-6 rounded-2xl border-2 border-primary/20 bg-primary/5 flex flex-col gap-3 shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg">quiz</span>
+</div>
+<span class="text-sm font-bold text-primary">Multiple Choice</span>
+<p class="text-xs text-text-secondary-light">Auto-graded questions with distractors.</p>
+</div>
+<div class="p-6 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 flex flex-col gap-3 hover:border-primary/20 hover:bg-primary/5 transition-colors cursor-pointer group/card">
+<div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center group-hover/card:bg-primary/20 group-hover/card:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">description</span>
+</div>
+<span class="text-sm font-bold">Short Answer</span>
+<p class="text-xs text-text-secondary-light">Open-ended questions for deep understanding.</p>
+</div>
+</div>
+<button class="w-full h-14 bg-gradient-to-r from-primary to-blue-600 text-white rounded-2xl font-semibold flex items-center justify-center gap-2 shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:scale-[1.01] transition-all">
+                        Generate Exercise
+                        <span class="material-symbols-outlined text-lg">magic_button</span>
+</button>
+</div>
+<div class="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-transparent pointer-events-none"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-white dark:bg-black">
+<div class="max-w-[980px] mx-auto px-4 sm:px-6">
+<div class="mb-16 text-center md:text-left">
+<h2 class="text-4xl md:text-5xl font-semibold tracking-tight text-text-primary-light dark:text-text-primary-dark mb-4">Powerful capabilities.</h2>
+<p class="text-xl text-text-secondary-light dark:text-text-secondary-dark max-w-xl">Everything you need to create engaging curriculum in seconds.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-6 gap-6 auto-rows-[minmax(300px,auto)]">
+<div class="md:col-span-4 bg-background-light dark:bg-card-dark rounded-3xl p-8 md:p-10 flex flex-col justify-between overflow-hidden relative group hover:shadow-lg transition-shadow duration-300">
+<div class="z-10 relative">
+<span class="material-symbols-outlined text-4xl mb-4 text-primary">calculate</span>
+<h3 class="text-2xl font-semibold text-text-primary-light dark:text-text-primary-dark mb-2">Math Generation</h3>
+<p class="text-text-secondary-light dark:text-text-secondary-dark font-medium">Infinite problem sets tailored to any difficulty level. From Algebra to Calculus.</p>
+</div>
+<div class="absolute right-0 bottom-0 w-1/2 h-full opacity-10 dark:opacity-20 translate-x-12 translate-y-12 rotate-[-15deg]">
+<svg class="w-full h-full fill-current text-primary" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M45.7,-76.3C58.9,-69.3,69.1,-55.6,76.5,-41.2C83.9,-26.8,88.5,-11.7,86.6,2.6C84.7,16.9,76.3,30.3,66.4,41.9C56.5,53.5,45.1,63.3,32.3,70.6C19.5,77.9,5.3,82.7,-7.6,79.8C-20.5,76.9,-32.1,66.3,-44.1,56.7C-56.1,47.1,-68.5,38.5,-76.1,26.5C-83.7,14.5,-86.5,-0.9,-82.1,-14.2C-77.7,-27.5,-66.1,-38.7,-53.6,-46.3C-41.1,-53.9,-27.7,-57.9,-14.7,-60.8C-1.7,-63.7,10.9,-65.5,23.5,-67.3Z" transform="translate(100 100)"></path>
+</svg>
+</div>
+</div>
+<div class="md:col-span-2 md:row-span-2 bg-background-light dark:bg-card-dark rounded-3xl p-8 md:p-10 flex flex-col overflow-hidden relative group hover:shadow-lg transition-shadow duration-300">
+<div class="absolute inset-0 bg-cover bg-center opacity-30 group-hover:scale-105 transition-transform duration-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCTj_9J1rDseF6SW2cR3nLT3JcIuxGoNoyaNn2QrunqEuKtYaWEUa14JHDbtH4M4sr33C7cCPXVCdnWxEZkf3acuzFOB4diVaQcO88107jWvwn5_oCYoZPz7YxM84Ipf-TaycEhwKx5EClM6sc9uHcE08XLtzLBACzqeckHnmcW-LH2tfz1GUjaJqHiRbQeEK3JqIKKapg7rxFotNneKkoorvBDW--U8k9QzmhWEcvbSkHY2gDgozV3kkeM9gQJbK9nQSEbevOxCmQ');">
+</div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-background-light/80 to-background-light dark:via-card-dark/80 dark:to-card-dark"></div>
+<div class="z-10 relative mt-auto">
+<span class="material-symbols-outlined text-4xl mb-4 text-primary">menu_book</span>
+<h3 class="text-2xl font-semibold text-text-primary-light dark:text-text-primary-dark mb-2">Literature Analysis</h3>
+<p class="text-text-secondary-light dark:text-text-secondary-dark font-medium text-sm">Context-aware reading comprehension questions generated from any text.</p>
+<button class="mt-6 text-primary font-medium text-sm flex items-center gap-1 group-hover:gap-2 transition-all">Learn more <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+</div>
+</div>
+<div class="md:col-span-2 bg-background-light dark:bg-card-dark rounded-3xl p-8 md:p-10 flex flex-col justify-between overflow-hidden hover:shadow-lg transition-shadow duration-300">
+<div>
+<span class="material-symbols-outlined text-4xl mb-4 text-primary">science</span>
+<h3 class="text-xl font-semibold text-text-primary-light dark:text-text-primary-dark mb-2">Science Sims</h3>
+<p class="text-text-secondary-light dark:text-text-secondary-dark font-medium text-sm">Interactive physics &amp; chemistry scenarios.</p>
+</div>
+</div>
+<div class="md:col-span-2 bg-background-light dark:bg-card-dark rounded-3xl p-8 md:p-10 flex flex-col justify-between overflow-hidden hover:shadow-lg transition-shadow duration-300">
+<div>
+<span class="material-symbols-outlined text-4xl mb-4 text-primary">history_edu</span>
+<h3 class="text-xl font-semibold text-text-primary-light dark:text-text-primary-dark mb-2">Timelines</h3>
+<p class="text-text-secondary-light dark:text-text-secondary-dark font-medium text-sm">Deep dives into historical cause-effect.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-800">
+<div class="max-w-[980px] mx-auto px-4 sm:px-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-gray-200 dark:divide-gray-800">
+<div class="p-4">
+<p class="text-5xl font-bold tracking-tight text-text-primary-light dark:text-text-primary-dark mb-2">10k+</p>
+<p class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wide">Educators Trusted</p>
+</div>
+<div class="p-4">
+<p class="text-5xl font-bold tracking-tight text-text-primary-light dark:text-text-primary-dark mb-2">5M+</p>
+<p class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wide">Exercises Generated</p>
+</div>
+<div class="p-4">
+<p class="text-5xl font-bold tracking-tight text-text-primary-light dark:text-text-primary-dark mb-2">500k</p>
+<p class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wide">Hours Saved</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 px-4 bg-white dark:bg-black">
+<div class="max-w-[980px] mx-auto text-center">
+<h2 class="text-4xl md:text-5xl font-semibold tracking-tight text-text-primary-light dark:text-text-primary-dark mb-8">
+                    Ready to transform your classroom?
+                </h2>
+<div class="flex flex-col sm:flex-row items-center gap-4 justify-center">
+<button class="bg-primary hover:bg-primary/90 text-white text-base font-medium px-8 py-3 rounded-full transition-all hover:scale-105 active:scale-95 min-w-[160px]">
+                        Get Started
+                    </button>
+<a class="text-primary hover:underline text-base font-medium px-6 py-3" href="#">
+                        Contact Sales
+                    </a>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-800 text-[12px] text-text-secondary-light dark:text-text-secondary-dark">
+<div class="max-w-[980px] mx-auto px-4 sm:px-6 py-8">
+<div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-8">
+<div class="col-span-2 md:col-span-1">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span class="font-semibold text-text-primary-light dark:text-text-primary-dark">Dolphyx</span>
+</div>
+</div>
+<div>
+<h4 class="font-semibold text-text-primary-light dark:text-text-primary-dark mb-3">Product</h4>
+<ul class="space-y-2">
+<li><a class="hover:underline" href="#">Features</a></li>
+<li><a class="hover:underline" href="#">Pricing</a></li>
+<li><a class="hover:underline" href="#">Security</a></li>
+<li><a class="hover:underline" href="#">Updates</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-semibold text-text-primary-light dark:text-text-primary-dark mb-3">Resources</h4>
+<ul class="space-y-2">
+<li><a class="hover:underline" href="#">Documentation</a></li>
+<li><a class="hover:underline" href="#">API Reference</a></li>
+<li><a class="hover:underline" href="#">Community</a></li>
+<li><a class="hover:underline" href="#">Blog</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-semibold text-text-primary-light dark:text-text-primary-dark mb-3">Company</h4>
+<ul class="space-y-2">
+<li><a class="hover:underline" href="#">About</a></li>
+<li><a class="hover:underline" href="#">Careers</a></li>
+<li><a class="hover:underline" href="#">Legal</a></li>
+<li><a class="hover:underline" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-semibold text-text-primary-light dark:text-text-primary-dark mb-3">Connect</h4>
+<ul class="space-y-2">
+<li><a class="hover:underline" href="#">Twitter</a></li>
+<li><a class="hover:underline" href="#">LinkedIn</a></li>
+<li><a class="hover:underline" href="#">Instagram</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-8 border-t border-gray-200 dark:border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
+<p>Copyright © 2023 Dolphyx Inc. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="hover:underline hover:text-text-primary-light dark:hover:text-text-primary-dark" href="#">Privacy Policy</a>
+<a class="hover:underline hover:text-text-primary-light dark:hover:text-text-primary-dark" href="#">Terms of Use</a>
+<a class="hover:underline hover:text-text-primary-light dark:hover:text-text-primary-dark" href="#">Sales and Refunds</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

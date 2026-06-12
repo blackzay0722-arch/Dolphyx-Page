@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Dolphyx</title>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#46464b",
+                        "primary-container": "#136dec",
+                        "outline-variant": "#c2c6d7",
+                        "secondary-fixed-dim": "#c7c6cb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e1e2ed",
+                        "on-surface-variant": "#424754",
+                        "outline": "#727786",
+                        "inverse-on-surface": "#eff0fb",
+                        "secondary": "#5e5e63",
+                        "surface-container": "#ecedf8",
+                        "on-tertiary-container": "#fff9f8",
+                        "inverse-primary": "#afc6ff",
+                        "surface-dim": "#d8d9e4",
+                        "secondary-container": "#e0dfe4",
+                        "on-tertiary-fixed": "#351000",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#d9e2ff",
+                        "secondary-fixed": "#e3e2e7",
+                        "surface-container-highest": "#e1e2ed",
+                        "on-secondary": "#ffffff",
+                        "surface": "#faf8ff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "primary": "#0055c0",
+                        "on-secondary-container": "#626267",
+                        "surface-tint": "#0059c7",
+                        "tertiary-container": "#c44e00",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-surface": "#191b23",
+                        "inverse-surface": "#2e3038",
+                        "background": "#faf8ff",
+                        "surface-container-high": "#e6e7f2",
+                        "on-tertiary-fixed-variant": "#7c2e00",
+                        "surface-container-low": "#f2f3fe",
+                        "surface-bright": "#faf8ff",
+                        "on-primary-fixed-variant": "#004299",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#1a1b1f",
+                        "on-primary-container": "#fbf9ff",
+                        "tertiary": "#9c3d00",
+                        "primary-fixed-dim": "#afc6ff",
+                        "on-primary-fixed": "#001944",
+                        "on-background": "#191b23"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "0.75rem",
+                        "gutter": "1.5rem",
+                        "section-padding-y": "6rem",
+                        "stack-md": "1.5rem",
+                        "stack-lg": "2.5rem",
+                        "container-max": "980px"
+                    },
+                    "fontFamily": {
+                        "display-2xl": ["League Spartan"],
+                        "display-xl": ["League Spartan"],
+                        "body-md": ["League Spartan"],
+                        "label-sm": ["League Spartan"],
+                        "body-xl": ["League Spartan"],
+                        "headline-lg": ["League Spartan"]
+                    },
+                    "fontSize": {
+                        "display-2xl": ["96px", {"lineHeight": "1.05", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-xl": ["20px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: theme('colors.surface'); }
+        ::-webkit-scrollbar-thumb { background: theme('colors.outline-variant'); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.outline'); }
+    </style>
+</head>
+<body class="font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar (From JSON) -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-[20px] border-b border-slate-200/50 dark:border-white/10 shadow-sm font-['League_Spartan'] font-medium tracking-tight">
+<div class="max-w-[980px] mx-auto flex justify-between items-center px-6 h-16">
+<a class="text-2xl font-bold text-slate-900 dark:text-white tracking-tighter font-['League_Spartan'] hover:scale-105 transition-all duration-300 ease-out active:scale-95 duration-100" href="#">
+                Dolphyx
+            </a>
+<div class="hidden md:flex items-center gap-8">
+<!-- Intent mapping: This is a contact page, not a core app flow. Suppressing active state highlights. -->
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:scale-105 transition-all duration-300 ease-out active:scale-95 duration-100" href="#">Curriculum</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:scale-105 transition-all duration-300 ease-out active:scale-95 duration-100" href="#">Solutions</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:scale-105 transition-all duration-300 ease-out active:scale-95 duration-100" href="#">Research</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:scale-105 transition-all duration-300 ease-out active:scale-95 duration-100" href="#">Academy</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:scale-105 transition-all duration-300 ease-out active:scale-95 duration-100">
+                    Sign In
+                </button>
+<button class="bg-primary text-white px-5 py-2 rounded-full font-label-sm text-label-sm hover:scale-105 transition-all duration-300 ease-out active:scale-95 duration-100 shadow-sm">
+                    Get Started
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<div class="flex-grow pt-32">
+<!-- Hero Header -->
+<header class="max-w-[980px] mx-auto px-6 pt-12 pb-16 text-center">
+<h1 class="font-display-xl text-display-xl text-on-surface mb-6 tracking-tight">How can we help?</h1>
+<p class="font-body-xl text-body-xl text-on-surface-variant max-w-2xl mx-auto">
+                Whether you need technical support, custom solutions, or want to discuss scaling your curriculum engineering, our team is ready to assist.
+            </p>
+</header>
+<!-- Contact Section Split -->
+<section class="max-w-[980px] mx-auto px-6 pb-section-padding-y grid lg:grid-cols-12 gap-12">
+<!-- Left Column: Context & Options -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Sales Card -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-8 shadow-sm flex flex-col h-full hover:shadow-md transition-shadow duration-300 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<span class="material-symbols-outlined text-primary text-3xl mb-6 relative z-10" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<h3 class="font-headline-lg text-[32px] leading-tight text-on-surface mb-3 relative z-10">Talk to Sales</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 relative z-10">
+                        Interested in adopting Dolphyx for your institution? Get tailored pricing, custom implementation plans, and a dedicated account manager.
+                    </p>
+<div class="mt-auto relative z-10 flex flex-col gap-3">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">mail</span>
+<span class="font-body-md text-body-md">enterprise@dolphyx.com</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">call</span>
+<span class="font-body-md text-body-md">+1 (800) 555-0199</span>
+</div>
+</div>
+</div>
+<!-- Support Card -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-8 shadow-sm flex flex-col h-full hover:shadow-md transition-shadow duration-300 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<span class="material-symbols-outlined text-primary text-3xl mb-6 relative z-10" style="font-variation-settings: 'FILL' 1;">headset_mic</span>
+<h3 class="font-headline-lg text-[32px] leading-tight text-on-surface mb-3 relative z-10">Technical Support</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 relative z-10">
+                        Current user running into an issue? Our engineering support team is available 24/7 to ensure your curriculum deployment runs smoothly.
+                    </p>
+<div class="mt-auto relative z-10 flex flex-col gap-3">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">mail</span>
+<span class="font-body-md text-body-md">support@dolphyx.com</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">book</span>
+<a class="font-body-md text-body-md text-primary hover:underline" href="#">View Documentation</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Minimalist Form -->
+<div class="lg:col-span-7">
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-8 lg:p-12 shadow-2xl shadow-primary/5 h-full flex flex-col">
+<h2 class="font-headline-lg text-[32px] leading-tight text-on-surface mb-8">Send a message</h2>
+<form class="flex flex-col gap-6 flex-grow">
+<!-- Intent Selection -->
+<div class="flex gap-4 mb-2">
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="intent" type="radio" value="sales"/>
+<div class="text-center py-3 rounded-lg border border-outline-variant/50 text-on-surface-variant font-body-md text-body-md peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container transition-colors">
+                                    Sales Inquiry
+                                </div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="intent" type="radio" value="support"/>
+<div class="text-center py-3 rounded-lg border border-outline-variant/50 text-on-surface-variant font-body-md text-body-md peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container transition-colors">
+                                    Support Request
+                                </div>
+</label>
+</div>
+<!-- Split Name Fields -->
+<div class="grid grid-cols-2 gap-6">
+<div class="relative">
+<input class="peer w-full bg-surface border border-outline-variant/50 rounded-DEFAULT px-4 pt-7 pb-2 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary placeholder-transparent font-body-md text-body-md transition-shadow" id="firstName" placeholder="First Name" required="" type="text"/>
+<label class="absolute left-4 top-2 text-label-sm font-label-sm text-on-surface-variant transition-all peer-placeholder-shown:top-4.5 peer-placeholder-shown:text-body-md peer-placeholder-shown:font-body-md peer-focus:top-2 peer-focus:text-label-sm peer-focus:font-label-sm peer-focus:text-primary pointer-events-none" for="firstName">First Name</label>
+</div>
+<div class="relative">
+<input class="peer w-full bg-surface border border-outline-variant/50 rounded-DEFAULT px-4 pt-7 pb-2 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary placeholder-transparent font-body-md text-body-md transition-shadow" id="lastName" placeholder="Last Name" required="" type="text"/>
+<label class="absolute left-4 top-2 text-label-sm font-label-sm text-on-surface-variant transition-all peer-placeholder-shown:top-4.5 peer-placeholder-shown:text-body-md peer-placeholder-shown:font-body-md peer-focus:top-2 peer-focus:text-label-sm peer-focus:font-label-sm peer-focus:text-primary pointer-events-none" for="lastName">Last Name</label>
+</div>
+</div>
+<!-- Email -->
+<div class="relative">
+<input class="peer w-full bg-surface border border-outline-variant/50 rounded-DEFAULT px-4 pt-7 pb-2 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary placeholder-transparent font-body-md text-body-md transition-shadow" id="email" placeholder="Work Email" required="" type="email"/>
+<label class="absolute left-4 top-2 text-label-sm font-label-sm text-on-surface-variant transition-all peer-placeholder-shown:top-4.5 peer-placeholder-shown:text-body-md peer-placeholder-shown:font-body-md peer-focus:top-2 peer-focus:text-label-sm peer-focus:font-label-sm peer-focus:text-primary pointer-events-none" for="email">Work Email</label>
+</div>
+<!-- Message Textarea -->
+<div class="relative flex-grow">
+<textarea class="peer w-full h-full min-h-[120px] bg-surface border border-outline-variant/50 rounded-DEFAULT px-4 pt-7 pb-4 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary placeholder-transparent font-body-md text-body-md resize-none transition-shadow" id="message" placeholder="How can we help?" required="" rows="4"></textarea>
+<label class="absolute left-4 top-2 text-label-sm font-label-sm text-on-surface-variant transition-all peer-placeholder-shown:top-4.5 peer-placeholder-shown:text-body-md peer-placeholder-shown:font-body-md peer-focus:top-2 peer-focus:text-label-sm peer-focus:font-label-sm peer-focus:text-primary pointer-events-none" for="message">How can we help?</label>
+</div>
+<!-- Submit Button -->
+<button class="mt-4 w-full bg-primary text-on-primary py-4 rounded-full font-label-sm text-label-sm tracking-wide hover:bg-primary-fixed-variant hover:scale-[1.02] active:scale-95 transition-all duration-300 flex justify-center items-center gap-2 group" type="submit">
+<span>Submit Request</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+<!-- FAQ Section (Clean & Minimal) -->
+<section class="bg-surface-container-low border-t border-outline-variant/20 pt-20 pb-section-padding-y">
+<div class="max-w-[800px] mx-auto px-6">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-12 text-center">Frequently asked questions</h2>
+<div class="flex flex-col gap-6">
+<!-- FAQ Item 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/30 shadow-sm">
+<h4 class="font-body-xl text-body-xl text-on-surface mb-2">How long does implementation take?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">For standard enterprise deployments, implementation typically takes 2-4 weeks. This includes system integration, custom ontology mapping, and administrative training sessions.</p>
+</div>
+<!-- FAQ Item 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/30 shadow-sm">
+<h4 class="font-body-xl text-body-xl text-on-surface mb-2">Do you offer SLAs for technical support?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Yes, all Enterprise tier clients receive a customized Service Level Agreement (SLA) guaranteeing 99.9% uptime and prioritized response times for critical curriculum engineering blocks.</p>
+</div>
+<!-- FAQ Item 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/30 shadow-sm">
+<h4 class="font-body-xl text-body-xl text-on-surface mb-2">Can we migrate data from our existing LMS?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Absolutely. Our Solutions team handles data ingestion from major platforms (Canvas, Blackboard, Moodle) ensuring your historical curriculum metadata is preserved and enhanced.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer (From JSON) -->
+<footer class="w-full py-16 bg-[#fbfbfd] dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 font-['League_Spartan'] text-sm">
+<div class="max-w-[980px] mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12">
+<!-- Brand Column -->
+<div class="col-span-2 md:col-span-1 flex flex-col gap-4">
+<span class="font-bold text-slate-900 dark:text-white font-['League_Spartan'] text-lg">Dolphyx</span>
+<p class="text-slate-500 dark:text-slate-500 mt-auto">© 2024 Dolphyx Engineering. All rights reserved.</p>
+</div>
+<!-- Links Column 1 -->
+<div class="flex flex-col gap-4">
+<a class="text-slate-500 dark:text-slate-500 hover:underline transition-all opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-slate-500 dark:text-slate-500 hover:underline transition-all opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+</div>
+<!-- Links Column 2 -->
+<div class="flex flex-col gap-4">
+<a class="text-slate-500 dark:text-slate-500 hover:underline transition-all opacity-80 hover:opacity-100" href="#">Documentation</a>
+<a class="text-slate-500 dark:text-slate-500 hover:underline transition-all opacity-80 hover:opacity-100" href="#">Support</a>
+</div>
+<!-- Links Column 3 (Active Context based on JSON item match) -->
+<div class="flex flex-col gap-4">
+<a class="text-slate-900 dark:text-white font-semibold hover:underline transition-all opacity-80 hover:opacity-100" href="#">Contact</a>
+</div>
+</div>
+</footer>
+</body></html>

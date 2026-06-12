@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dolphyx - Activity History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f5f5f7",
+                        "background-dark": "#101822",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1c242e",
+                        "subtle-border": "#e5e5e5",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    boxShadow: {
+                        'soft': '0 2px 8px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04)',
+                        'card': '0 1px 3px rgba(0,0,0,0.05), 0 10px 15px -5px rgba(0,0,0,0.02)',
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .apple-input {
+            transition: all 0.2s ease;
+        }
+        .apple-input:focus {
+            box-shadow: 0 0 0 4px rgba(19, 109, 236, 0.15);
+        }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 23px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: #e5e5e5;
+        }
+        .dark .timeline-line::before {
+            background: #2a3441;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#1d1d1f] dark:text-white min-h-screen flex overflow-hidden font-display antialiased">
+<aside class="hidden md:flex flex-col w-64 h-screen border-r border-subtle-border dark:border-[#2a3441] bg-surface-light/80 dark:bg-surface-dark/80 backdrop-blur-md fixed top-0 left-0 z-50">
+<div class="p-6 flex items-center gap-3">
+<div class="h-10 w-10 rounded-xl bg-gradient-to-br from-primary to-blue-400 flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
+<span class="material-symbols-outlined !text-[24px]">school</span>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight text-[#1d1d1f] dark:text-white">Dolphyx</h1>
+<p class="text-xs text-gray-500 dark:text-gray-400 font-medium">AI Exercises</p>
+</div>
+</div>
+<nav class="flex-1 px-3 py-4 flex flex-col gap-1 overflow-y-auto">
+<div class="px-3 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Menu</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined !text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined !text-[20px]">menu_book</span>
+<span>My Exercises</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:text-primary font-medium transition-colors" href="#">
+<span class="material-symbols-outlined !text-[20px]" style="font-variation-settings: 'FILL' 1;">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined !text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-subtle-border dark:border-[#2a3441]">
+<div class="flex items-center gap-3 p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer transition-colors">
+<div class="h-10 w-10 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden border border-white dark:border-gray-600 shadow-sm">
+<img alt="User Profile" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkudmX9x9l1sULAJjbLUXmm4wCJVD5wE5UDrUrcb4sT_n7lm9SgQzA5NGZrXePWPz7sOev7tIm96vmbeVZL12IqR2JJJGRZURRaHHvPxzdKo_xyDqi7Wb-IvHIXDnUiqcG2BWY-DJHQS84nPXWut4vrH01JM2hAhEYJU8Ju-VphMsVhvXXIzk_fTXC13rb4-j9Q0MrrUUofYFnLtxiDlMqKvyMTUeJnSzx2zKmxM98EmMKvPS2uakAa_GfIME8IzpC6d4M7K1hDU4"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold text-[#1d1d1f] dark:text-white truncate">Alex Morgan</p>
+<p class="text-xs text-gray-500 dark:text-gray-400 truncate">alex.m@dolphyx.ai</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 !text-[18px]">expand_more</span>
+</div>
+</div>
+</aside>
+<main class="flex-1 md:ml-64 h-screen overflow-y-auto bg-background-light dark:bg-background-dark">
+<header class="sticky top-0 z-40 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-xl border-b border-transparent dark:border-[#2a3441] px-8 py-5 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<h2 class="text-2xl font-bold tracking-tight text-[#1d1d1f] dark:text-white">Activity History</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 material-symbols-outlined !text-[18px]">search</span>
+<input class="pl-10 pr-4 py-2 w-72 bg-white dark:bg-[#1c242e] border-none rounded-lg text-sm shadow-sm apple-input focus:ring-0 text-[#1d1d1f] dark:text-white placeholder-gray-400" placeholder="Search by topic, keyword or date..." type="text"/>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1c242e] border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors shadow-sm">
+<span class="material-symbols-outlined !text-[18px]">download</span>
+<span>Export History</span>
+</button>
+</div>
+</header>
+<div class="px-8 py-10 max-w-5xl mx-auto">
+<div class="relative timeline-line">
+<div class="mb-12 relative pl-12">
+<div class="absolute left-0 top-0 mt-1.5 h-12 w-12 rounded-full bg-white dark:bg-[#1c242e] border border-subtle-border dark:border-[#2a3441] flex items-center justify-center z-10 shadow-sm">
+<div class="h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-primary/20"></div>
+</div>
+<div class="mb-4">
+<h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest">Today</h3>
+</div>
+<div class="space-y-6">
+<div class="bg-white dark:bg-[#1c242e] rounded-2xl p-6 shadow-soft border border-transparent hover:border-blue-100 dark:hover:border-blue-900 transition-all cursor-pointer group">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-4">
+<div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined">calculate</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-0.5">
+<h4 class="text-lg font-bold text-[#1d1d1f] dark:text-white group-hover:text-primary transition-colors">Advanced Calculus: Integration by Parts</h4>
+<span class="text-xs px-2 py-0.5 rounded-full bg-green-50 dark:bg-green-900/20 text-green-600 font-medium">Completed</span>
+</div>
+<p class="text-xs text-gray-400 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined !text-[14px]">schedule</span>
+                                        10:45 AM • 15 Exercises Generated
+                                    </p>
+</div>
+</div>
+<span class="material-symbols-outlined text-gray-300 group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+<div class="bg-background-light dark:bg-[#2a3441]/50 rounded-xl p-4 flex gap-4">
+<div class="flex-1">
+<p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 italic">"Focused on trigonometric substitution and definite integrals. Mastered 4 out of 5 core concepts with a success rate of 92%."</p>
+</div>
+<div class="flex gap-2">
+<div class="flex flex-col items-center justify-center bg-white dark:bg-[#1c242e] rounded-lg px-3 py-1 border border-gray-100 dark:border-gray-800">
+<span class="text-[10px] uppercase font-bold text-gray-400">Score</span>
+<span class="text-sm font-bold text-primary">A+</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-white dark:bg-[#1c242e] rounded-lg px-3 py-1 border border-gray-100 dark:border-gray-800">
+<span class="text-[10px] uppercase font-bold text-gray-400">Time</span>
+<span class="text-sm font-bold">24m</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-[#1c242e] rounded-2xl p-6 shadow-soft border border-transparent hover:border-blue-100 dark:hover:border-blue-900 transition-all cursor-pointer group">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-4">
+<div class="p-3 rounded-xl bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-0.5">
+<h4 class="text-lg font-bold text-[#1d1d1f] dark:text-white group-hover:text-primary transition-colors">Linguistics: Morphological Analysis</h4>
+<span class="text-xs px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-600 font-medium">In Progress</span>
+</div>
+<p class="text-xs text-gray-400 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined !text-[14px]">schedule</span>
+                                        08:20 AM • Study Guide &amp; Vocabulary List
+                                    </p>
+</div>
+</div>
+<span class="material-symbols-outlined text-gray-300 group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex-1 pr-10">
+<div class="w-full bg-gray-100 dark:bg-gray-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full" style="width: 65%"></div>
+</div>
+<p class="text-[10px] text-gray-400 mt-2 font-medium">65% Progress • Last activity: Root word identification</p>
+</div>
+<div class="flex -space-x-2">
+<div class="h-8 w-8 rounded-full border-2 border-white dark:border-[#1c242e] bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-[10px] font-bold">AI</div>
+<div class="h-8 w-8 rounded-full border-2 border-white dark:border-[#1c242e] bg-primary text-white flex items-center justify-center text-[10px] font-bold">ME</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mb-12 relative pl-12">
+<div class="absolute left-0 top-0 mt-1.5 h-12 w-12 rounded-full bg-white dark:bg-[#1c242e] border border-subtle-border dark:border-[#2a3441] flex items-center justify-center z-10 shadow-sm">
+<div class="h-2 w-2 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+</div>
+<div class="mb-4">
+<h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest">Yesterday</h3>
+</div>
+<div class="space-y-6">
+<div class="bg-white dark:bg-[#1c242e] rounded-2xl p-6 shadow-soft border border-transparent hover:border-blue-100 dark:hover:border-blue-900 transition-all cursor-pointer group">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-4">
+<div class="p-3 rounded-xl bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined">science</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-0.5">
+<h4 class="text-lg font-bold text-[#1d1d1f] dark:text-white group-hover:text-primary transition-colors">Organic Chemistry: Benzene Reactions</h4>
+<span class="text-xs px-2 py-0.5 rounded-full bg-green-50 dark:bg-green-900/20 text-green-600 font-medium">Completed</span>
+</div>
+<p class="text-xs text-gray-400 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined !text-[14px]">schedule</span>
+                                        04:15 PM • Flashcards &amp; Quiz
+                                    </p>
+</div>
+</div>
+<span class="material-symbols-outlined text-gray-300 group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
+<span class="material-symbols-outlined text-orange-500 !text-[18px]">style</span>
+<span class="text-xs font-semibold">40 Cards</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
+<span class="material-symbols-outlined text-green-500 !text-[18px]">verified</span>
+<span class="text-xs font-semibold">85% Accuracy</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative pl-12">
+<div class="absolute left-0 top-0 mt-1.5 h-12 w-12 rounded-full bg-white dark:bg-[#1c242e] border border-subtle-border dark:border-[#2a3441] flex items-center justify-center z-10 shadow-sm">
+<div class="h-2 w-2 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+</div>
+<div class="mb-4">
+<h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest">Oct 24, 2023</h3>
+</div>
+<div class="space-y-6">
+<div class="bg-white dark:bg-[#1c242e] rounded-2xl p-6 shadow-soft border border-transparent hover:border-blue-100 dark:hover:border-blue-900 transition-all cursor-pointer group">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-4">
+<div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined">public</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-0.5">
+<h4 class="text-lg font-bold text-[#1d1d1f] dark:text-white group-hover:text-primary transition-colors">Macroeconomics: Monetary Policy</h4>
+<span class="text-xs px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 font-medium">Archived</span>
+</div>
+<p class="text-xs text-gray-400 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined !text-[14px]">schedule</span>
+                                        11:00 AM • Exam Simulation
+                                    </p>
+</div>
+</div>
+<span class="material-symbols-outlined text-gray-300 group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+<div class="p-4 rounded-xl border border-dashed border-gray-200 dark:border-gray-700">
+<p class="text-sm text-gray-500 dark:text-gray-400">Final preparation for the mid-term assessment. Included 30 multiple choice questions and 2 essay prompts on central bank operations.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 flex justify-center pb-20">
+<button class="px-6 py-2 rounded-full border border-gray-200 dark:border-gray-700 text-sm font-semibold text-gray-500 dark:text-gray-400 hover:bg-white dark:hover:bg-[#1c242e] hover:text-primary transition-all flex items-center gap-2">
+<span class="material-symbols-outlined !text-[18px]">history</span>
+                    Load Older History
+                </button>
+</div>
+</div>
+</div>
+</main>
+
+</body></html>

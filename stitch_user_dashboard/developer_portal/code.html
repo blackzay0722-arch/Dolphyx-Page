@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Developer API Portal - Dolphyx</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#1a1b1f",
+                      "on-secondary-container": "#626267",
+                      "on-primary-container": "#fbf9ff",
+                      "tertiary-container": "#c44e00",
+                      "surface-tint": "#0059c7",
+                      "on-primary-fixed-variant": "#004299",
+                      "on-secondary-fixed-variant": "#46464b",
+                      "on-error-container": "#93000a",
+                      "primary-fixed": "#d9e2ff",
+                      "on-surface": "#191b23",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb695",
+                      "surface-container-low": "#f2f3fe",
+                      "tertiary": "#9c3d00",
+                      "secondary": "#5e5e63",
+                      "on-surface-variant": "#424754",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#c7c6cb",
+                      "primary-container": "#136dec",
+                      "outline": "#727786",
+                      "on-tertiary-fixed": "#351000",
+                      "on-tertiary": "#ffffff",
+                      "primary": "#0055c0",
+                      "surface-container-highest": "#e1e2ed",
+                      "error": "#ba1a1a",
+                      "surface-container": "#ecedf8",
+                      "secondary-container": "#e0dfe4",
+                      "on-tertiary-fixed-variant": "#7c2e00",
+                      "secondary-fixed": "#e3e2e7",
+                      "tertiary-fixed": "#ffdbcc",
+                      "on-primary-fixed": "#001944",
+                      "surface-variant": "#e1e2ed",
+                      "inverse-on-surface": "#eff0fb",
+                      "background": "#faf8ff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#faf8ff",
+                      "surface": "#faf8ff",
+                      "on-tertiary-container": "#fff9f8",
+                      "surface-container-high": "#e6e7f2",
+                      "on-primary": "#ffffff",
+                      "outline-variant": "#c2c6d7",
+                      "on-background": "#191b23",
+                      "inverse-surface": "#2e3038",
+                      "surface-dim": "#d8d9e4",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#afc6ff",
+                      "primary-fixed-dim": "#afc6ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "1.5rem",
+                      "stack-sm": "0.75rem",
+                      "container-max": "980px",
+                      "stack-md": "1.5rem",
+                      "section-padding-y": "6rem",
+                      "stack-lg": "2.5rem"
+              },
+              "fontFamily": {
+                      "body-xl": [
+                              "League Spartan"
+                      ],
+                      "body-md": [
+                              "League Spartan"
+                      ],
+                      "headline-lg": [
+                              "League Spartan"
+                      ],
+                      "display-xl": [
+                              "League Spartan"
+                      ],
+                      "label-sm": [
+                              "League Spartan"
+                      ],
+                      "display-2xl": [
+                              "League Spartan"
+                      ],
+                      "mono": [
+                              "JetBrains Mono",
+                              "monospace"
+                      ]
+              },
+              "fontSize": {
+                      "body-xl": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-xl": [
+                              "72px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-2xl": [
+                              "96px",
+                              {
+                                      "lineHeight": "1.05",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary selection:text-on-primary min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 border-b border-slate-200/50 dark:border-slate-800/50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-[20px] shadow-sm font-['League_Spartan'] font-medium tracking-tight">
+<div class="max-w-[980px] mx-auto flex justify-between items-center h-20 px-8">
+<div class="flex items-center gap-8">
+<a class="text-2xl font-black text-slate-900 dark:text-white" href="#">Dolphyx</a>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-500 hover:scale-105 transition-all duration-200" href="#">Tutor</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-500 hover:scale-105 transition-all duration-200" href="#">Library</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-500 hover:scale-105 transition-all duration-200" href="#">Analytics</a>
+<a class="text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 pb-1 hover:text-blue-500 hover:scale-105 transition-all duration-200" href="#">API</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-4 text-slate-500 dark:text-slate-400">
+<button class="hover:text-blue-500 hover:scale-105 transition-all duration-200 flex items-center justify-center w-10 h-10 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:text-blue-500 hover:scale-105 transition-all duration-200 flex items-center justify-center w-10 h-10 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-semibold hover:scale-105 active:scale-95 transition-all duration-200 shadow-sm">
+                    Get Started
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[100px] pb-section-padding-y px-4 md:px-8 max-w-container-max mx-auto w-full">
+<!-- Header Section -->
+<header class="mb-stack-lg pt-8">
+<h1 class="font-headline-lg text-headline-lg text-on-background mb-4">Developer Portal</h1>
+<p class="font-body-xl text-body-xl text-on-surface-variant max-w-2xl">Manage your API keys, monitor usage, and integrate Dolphyx's curriculum engineering engine into your applications.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- API Key Management (Spans 8 cols on desktop) -->
+<section class="col-span-1 md:col-span-8 bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h2 class="font-body-xl text-body-xl text-on-background mb-1">API Keys</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage your authentication credentials.</p>
+</div>
+<button class="flex items-center gap-2 bg-primary-container text-primary font-body-md font-semibold px-4 py-2 rounded-full hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                        Generate New Key
+                    </button>
+</div>
+<div class="space-y-4">
+<!-- Key Row 1 -->
+<div class="flex items-center justify-between p-4 rounded-lg bg-surface border border-outline-variant/50">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">vpn_key</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-body-md font-semibold text-on-background">Production Key</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label-sm text-[10px] uppercase tracking-wider">Active</span>
+</div>
+<p class="font-mono text-sm text-on-surface-variant mt-1">dlphx_live_********************</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-lg hover:bg-surface-variant" title="Copy Key">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors rounded-lg hover:bg-error-container" title="Revoke">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Key Row 2 -->
+<div class="flex items-center justify-between p-4 rounded-lg bg-surface border border-outline-variant/50">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">vpn_key</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-body-md font-semibold text-on-background">Development Environment</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label-sm text-[10px] uppercase tracking-wider">Active</span>
+</div>
+<p class="font-mono text-sm text-on-surface-variant mt-1">dlphx_test_********************</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-lg hover:bg-surface-variant" title="Copy Key">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors rounded-lg hover:bg-error-container" title="Revoke">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Usage Stats (Spans 4 cols on desktop) -->
+<section class="col-span-1 md:col-span-4 bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col">
+<h2 class="font-body-xl text-body-xl text-on-background mb-1">Usage</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Current billing cycle</p>
+<div class="flex-grow flex flex-col justify-center">
+<div class="text-center mb-6">
+<span class="font-headline-lg text-headline-lg text-primary">12.4k</span>
+<span class="font-body-md text-on-surface-variant block mt-1">/ 50k requests</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-variant rounded-full h-3 mb-2 overflow-hidden">
+<div class="bg-primary h-3 rounded-full" style="width: 25%"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>0</span>
+<span>50,000</span>
+</div>
+</div>
+</section>
+<!-- API Reference & Try it out (Full Width) -->
+<section class="col-span-1 md:col-span-12 bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] mt-4">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+<div>
+<h2 class="font-body-xl text-body-xl text-on-background mb-1">Endpoint Reference</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Explore and test available API methods.</p>
+</div>
+<div class="flex bg-surface-variant p-1 rounded-lg">
+<button class="px-4 py-1.5 rounded-md bg-surface-container-lowest shadow-sm font-body-md font-medium text-on-background">cURL</button>
+<button class="px-4 py-1.5 rounded-md font-body-md font-medium text-on-surface-variant hover:text-on-background">Node.js</button>
+<button class="px-4 py-1.5 rounded-md font-body-md font-medium text-on-surface-variant hover:text-on-background">Python</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Documentation Side -->
+<div>
+<div class="mb-6">
+<div class="flex items-center gap-3 mb-2">
+<span class="px-2.5 py-1 rounded-md bg-primary-container text-primary font-mono text-sm font-bold">POST</span>
+<code class="font-mono text-on-background text-lg">/v1/curriculum/generate</code>
+</div>
+<p class="font-body-md text-on-surface-variant">Generates a structured curriculum outline based on provided parameters.</p>
+</div>
+<div class="mb-6">
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-3">Parameters</h4>
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<code class="font-mono text-sm text-primary">subject</code>
+<div>
+<span class="font-mono text-xs text-on-surface-variant ml-2">string</span>
+<span class="text-error text-xs ml-1">*required</span>
+<p class="font-body-md text-sm text-on-surface-variant mt-1">The primary subject matter for the curriculum.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<code class="font-mono text-sm text-primary">level</code>
+<div>
+<span class="font-mono text-xs text-on-surface-variant ml-2">string</span>
+<p class="font-body-md text-sm text-on-surface-variant mt-1">Target audience level (e.g., beginner, intermediate, advanced).</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<!-- Playground Side -->
+<div class="bg-inverse-surface rounded-xl overflow-hidden flex flex-col font-mono text-sm">
+<!-- Request -->
+<div class="p-4 border-b border-outline-variant/20">
+<div class="flex justify-between items-center mb-2">
+<span class="text-inverse-on-surface/70 font-semibold">Request Body</span>
+<button class="text-primary hover:text-primary-fixed transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+                                    Run
+                                </button>
+</div>
+<pre class="text-primary-fixed"><code>{
+  "subject": "Introduction to React",
+  "level": "beginner",
+  "modules": 4,
+  "include_assessments": true
+}</code></pre>
+</div>
+<!-- Response -->
+<div class="p-4 bg-inverse-surface/90 flex-grow">
+<div class="flex justify-between items-center mb-2">
+<span class="text-inverse-on-surface/70 font-semibold">Response Preview</span>
+<span class="text-[#4ade80]">200 OK</span>
+</div>
+<pre class="text-inverse-on-surface/80"><code>{
+  "id": "curr_9f8e7d6c",
+  "status": "success",
+  "data": {
+    "title": "Introduction to React",
+    "total_modules": 4,
+    "outline": [
+      "Module 1: React Fundamentals",
+      "Module 2: State &amp; Props",
+      "..."
+    ]
+  }
+}</code></pre>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#fbfbfd] dark:bg-slate-950 w-full border-t border-slate-200/50 font-['League_Spartan'] text-sm tracking-wide mt-auto">
+<div class="max-w-[980px] mx-auto py-16 px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+<span class="font-bold text-slate-900 dark:text-white">© 2024 Dolphyx curriculum engineering.</span>
+<div class="flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-500 transition-opacity" href="#">Documentation</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-500 transition-opacity" href="#">Privacy</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-500 transition-opacity" href="#">API Status</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-500 transition-opacity" href="#">Community</a>
+</div>
+</div>
+</footer>
+</body></html>

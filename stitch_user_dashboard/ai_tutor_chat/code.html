@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Tutor Chat - Dolphyx</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#1a1b1f",
+                        "on-secondary-container": "#626267",
+                        "on-primary-container": "#fbf9ff",
+                        "tertiary-container": "#c44e00",
+                        "surface-tint": "#0059c7",
+                        "on-primary-fixed-variant": "#004299",
+                        "on-secondary-fixed-variant": "#46464b",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#d9e2ff",
+                        "on-surface": "#191b23",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "surface-container-low": "#f2f3fe",
+                        "tertiary": "#9c3d00",
+                        "secondary": "#5e5e63",
+                        "on-surface-variant": "#424754",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c7c6cb",
+                        "primary-container": "#136dec",
+                        "outline": "#727786",
+                        "on-tertiary-fixed": "#351000",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#0055c0",
+                        "surface-container-highest": "#e1e2ed",
+                        "error": "#ba1a1a",
+                        "surface-container": "#ecedf8",
+                        "secondary-container": "#e0dfe4",
+                        "on-tertiary-fixed-variant": "#7c2e00",
+                        "secondary-fixed": "#e3e2e7",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-primary-fixed": "#001944",
+                        "surface-variant": "#e1e2ed",
+                        "inverse-on-surface": "#eff0fb",
+                        "background": "#faf8ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#faf8ff",
+                        "surface": "#faf8ff",
+                        "on-tertiary-container": "#fff9f8",
+                        "surface-container-high": "#e6e7f2",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c2c6d7",
+                        "on-background": "#191b23",
+                        "inverse-surface": "#2e3038",
+                        "surface-dim": "#d8d9e4",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#afc6ff",
+                        "primary-fixed-dim": "#afc6ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1.5rem",
+                        "stack-sm": "0.75rem",
+                        "container-max": "980px",
+                        "stack-md": "1.5rem",
+                        "section-padding-y": "6rem",
+                        "stack-lg": "2.5rem"
+                    },
+                    "fontFamily": {
+                        "body-xl": ["League Spartan"],
+                        "body-md": ["League Spartan"],
+                        "headline-lg": ["League Spartan"],
+                        "display-xl": ["League Spartan"],
+                        "label-sm": ["League Spartan"],
+                        "display-2xl": ["League Spartan"]
+                    },
+                    "fontSize": {
+                        "body-xl": ["20px", { "lineHeight": "1.6", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display-xl": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-2xl": ["96px", { "lineHeight": "1.05", "letterSpacing": "-0.04em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'League Spartan', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background flex h-screen overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<nav class="h-screen w-72 border-r border-outline-variant bg-surface-container-lowest flex flex-col gap-2 p-6 fixed left-0 top-0 z-40 hidden md:flex">
+<!-- Header -->
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary text-2xl font-bold tracking-tight leading-none">Dolphyx</h1>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Curriculum Engineering</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full bg-primary text-on-primary rounded-full py-3 px-4 font-body-md text-body-md flex items-center justify-center gap-2 mb-6 hover:scale-105 active:scale-95 transition-all duration-200 shadow-sm">
+<span class="material-symbols-outlined">add</span>
+            New Project
+        </button>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-1 flex-grow">
+<!-- Active State (AI Tutor) -->
+<a class="bg-primary-container text-on-primary-container rounded-xl font-body-md text-body-md px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-semibold">AI Tutor</span>
+</a>
+<!-- Inactive States -->
+<a class="text-outline hover:bg-surface-container hover:text-on-surface rounded-xl font-body-md text-body-md px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span>Templates</span>
+</a>
+<a class="text-outline hover:bg-surface-container hover:text-on-surface rounded-xl font-body-md text-body-md px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Analytics</span>
+</a>
+<a class="text-outline hover:bg-surface-container hover:text-on-surface rounded-xl font-body-md text-body-md px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">code</span>
+<span>Developer Portal</span>
+</a>
+</div>
+<!-- User Profile Area (Bottom of SideNav) -->
+<div class="mt-auto pt-4 border-t border-outline-variant px-2 flex items-center gap-3 cursor-pointer hover:bg-surface-container rounded-xl p-2 transition-colors">
+<img alt="User Avatar" class="w-10 h-10 rounded-full" data-alt="professional headshot of a person looking forward" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXQ8zmwGMQjmMtVA9Q-49AfWoPNWTwQnZt1j2nopAz8VNIWJel8dKpAbjc_jZiaZO08vE2qqvivMifgV2ut96MCIAmbAFiMsLhpDv_Tp-yKviDQ1aBIi9JzekifDgGU9HZLOqVBXYUK28N1h6Wjkdb9qWe-2iDFCMeBp4bE7sKNJvnYj9vGKgWHdVtOOjspfm-BHwwqrPMAWA3iv2_qVbgWI5GYmgYJtbcayYz3tTGJUzSUD2r68WRVSX5FPj7ZK03zHBJviB44oY"/>
+<div class="flex-grow">
+<p class="font-body-md text-body-md text-on-surface font-semibold leading-tight">Alex Rivera</p>
+<p class="font-label-sm text-label-sm text-outline">Educator Pro</p>
+</div>
+<span class="material-symbols-outlined text-outline">more_vert</span>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col md:ml-72 h-screen relative bg-surface-bright">
+<!-- Top App Bar (Mobile Only - Replaces SideNav functionally) -->
+<header class="md:hidden w-full bg-surface-container-lowest/80 backdrop-blur-[20px] border-b border-outline-variant h-16 flex items-center justify-between px-4 z-30 sticky top-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">school</span>
+<span class="font-headline-lg text-headline-lg text-xl">Dolphyx</span>
+</div>
+<button class="text-on-surface p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Chat Interface Layout -->
+<div class="flex-1 flex overflow-hidden w-full max-w-[1200px] mx-auto p-4 md:p-gutter gap-gutter">
+<!-- Chat History Sidebar (Inner) -->
+<aside class="hidden lg:flex w-64 flex-col bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden h-full">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center">
+<h2 class="font-body-xl text-body-xl text-on-surface">Recent Sessions</h2>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+<div class="overflow-y-auto flex-1 p-2 space-y-1">
+<!-- History Item - Active -->
+<div class="p-3 bg-surface-container rounded-lg cursor-pointer group">
+<p class="font-label-sm text-label-sm text-outline mb-1">Today</p>
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Calculus III: Vector Fields Integration</p>
+</div>
+<!-- History Item -->
+<div class="p-3 hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors group">
+<p class="font-label-sm text-label-sm text-outline mb-1">Yesterday</p>
+<p class="font-body-md text-body-md text-on-surface truncate">Physics 101: Kinematics Review</p>
+</div>
+<!-- History Item -->
+<div class="p-3 hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors group">
+<p class="font-label-sm text-label-sm text-outline mb-1">Previous 7 Days</p>
+<p class="font-body-md text-body-md text-on-surface truncate">Essay Drafting: Shakespearean Motifs</p>
+</div>
+</div>
+</aside>
+<!-- Main Chat Area -->
+<section class="flex-1 flex flex-col bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden h-full relative">
+<!-- Chat Header -->
+<header class="h-16 border-b border-outline-variant flex items-center justify-between px-6 bg-surface-container-lowest/90 backdrop-blur-md z-10">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+</div>
+<div>
+<h2 class="font-body-xl text-body-xl text-on-surface leading-tight">Dolphyx Assistant</h2>
+<p class="font-label-sm text-label-sm text-outline">Calculus III Context Active</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-outline hover:bg-surface-container hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</header>
+<!-- Messages Feed -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6 scroll-smooth bg-surface-bright">
+<!-- System/Date Divider -->
+<div class="flex justify-center">
+<span class="px-3 py-1 bg-surface-container-high rounded-full font-label-sm text-label-sm text-on-surface-variant">Today, 10:42 AM</span>
+</div>
+<!-- User Message -->
+<div class="flex justify-end gap-4 max-w-3xl ml-auto">
+<div class="bg-primary text-on-primary rounded-2xl rounded-tr-sm p-4 shadow-sm max-w-[85%]">
+<p class="font-body-md text-body-md">Can you help me understand how to set up the limits of integration for a triple integral in cylindrical coordinates? I'm looking at a cone z = sqrt(x^2 + y^2) bounded above by z = 4.</p>
+</div>
+<img alt="User" class="w-8 h-8 rounded-full self-end" data-alt="professional headshot of a person looking forward" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGcq1B3sjmG9b0u60fC43TagYZrMzQbtRmCXGVtPGdMMTmcdBc_HgU61KjyRqRmZ7LKHWFLD4En1AGwCT_7FxWcR2YaQIVghVZlzPivA1g0qbEi0GeKO0HFPg5fFL8bav2mulyNPKkcdsDcYG7iVesLYw4txfxnN2giyIRYXNM2_U-3hsAr45NZFE4kjoWEGh33jaN4cujcuXtBGDNiFrSTz79NArl8c-2D1VJCORneXZ-c5zl_3sUOvp-lBIFEo5FEtmMS15mABo"/>
+</div>
+<!-- AI Message -->
+<div class="flex gap-4 max-w-3xl mr-auto">
+<div class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center self-end flex-shrink-0">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-2xl rounded-tl-sm p-5 shadow-sm max-w-[85%]">
+<p class="font-body-md text-body-md text-on-surface mb-4">I'd be happy to help you set up that triple integral! Converting to cylindrical coordinates is definitely the right approach here due to the circular symmetry of the cone.</p>
+<p class="font-body-md text-body-md text-on-surface mb-2">Let's break down the boundaries step-by-step:</p>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 mb-4 font-mono text-sm text-on-surface">
+                                1. The equation of the cone z = √(x² + y²) becomes z = r in cylindrical coordinates.<br/>
+                                2. The upper bound is given as z = 4.
+                            </div>
+<p class="font-body-md text-body-md text-on-surface mb-3">So, our limits will be:</p>
+<ul class="list-disc pl-5 font-body-md text-body-md text-on-surface-variant space-y-1 mb-4">
+<li><strong>z-limits:</strong> From the cone (z=r) up to the plane (z=4)</li>
+<li><strong>r-limits:</strong> The projection on the xy-plane is a circle of radius 4 (since z=4 intersects z=r at r=4), so r goes from 0 to 4.</li>
+<li><strong>θ-limits:</strong> We need the full cone, so θ goes from 0 to 2π.</li>
+</ul>
+<!-- Interactive Snippet in Chat -->
+<div class="border border-outline-variant rounded-xl overflow-hidden bg-surface-container-lowest mt-2">
+<div class="bg-surface-container px-3 py-2 border-b border-outline-variant flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-outline uppercase">Math Snippet</span>
+<button class="text-primary hover:text-primary-fixed-dim text-sm font-medium flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-sm">content_copy</span> Copy
+                                    </button>
+</div>
+<div class="p-4 font-mono text-center text-lg text-on-surface">
+                                    ∫₀²π ∫₀⁴ ∫ᵣ⁴ f(r,θ,z) r dz dr dθ
+                                </div>
+</div>
+</div>
+</div>
+<!-- AI Typing Indicator (Simulated) -->
+<div class="flex gap-4 max-w-3xl mr-auto opacity-70">
+<div class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center self-end flex-shrink-0">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-2xl rounded-tl-sm p-4 shadow-sm flex items-center gap-2">
+<div class="w-2 h-2 bg-outline rounded-full animate-pulse"></div>
+<div class="w-2 h-2 bg-outline rounded-full animate-pulse delay-75"></div>
+<div class="w-2 h-2 bg-outline rounded-full animate-pulse delay-150"></div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-4 bg-surface-container-lowest border-t border-outline-variant">
+<div class="relative max-w-4xl mx-auto flex items-end gap-2 bg-surface-container-low border border-outline-variant rounded-2xl p-2 shadow-sm focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<!-- Attachment Buttons -->
+<div class="flex gap-1 mb-1">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-outline hover:bg-surface-container hover:text-on-surface transition-colors" title="Upload File">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-outline hover:bg-surface-container hover:text-on-surface transition-colors" title="Insert Snippet">
+<span class="material-symbols-outlined">code</span>
+</button>
+</div>
+<!-- Text Input -->
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 resize-none max-h-32 min-h-[44px] py-3 px-2 font-body-md text-body-md text-on-surface placeholder:text-outline" placeholder="Ask a question or request an explanation..." rows="1"></textarea>
+<!-- Send Button -->
+<button class="w-10 h-10 mb-1 rounded-full bg-primary text-on-primary flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-sm">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<div class="text-center mt-2">
+<p class="font-label-sm text-label-sm text-outline">AI Tutor can make mistakes. Verify important information.</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

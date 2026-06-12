@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dolphyx - Sign In</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4c8ce6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111821",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col items-center justify-center text-slate-900 dark:text-slate-100 antialiased selection:bg-primary/20">
+<div class="w-full max-w-[480px] px-6 py-12">
+<div class="mb-10 text-center">
+<div class="mx-auto flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-blue-600 text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-4xl">school</span>
+</div>
+<h1 class="mt-6 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                Sign in to Dolphyx
+            </h1>
+<p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                Welcome back to your learning journey
+            </p>
+</div>
+<div class="bg-white dark:bg-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none rounded-2xl p-8 sm:p-10 border border-slate-100 dark:border-slate-700">
+<form action="#" class="space-y-6" method="POST">
+<div>
+<label class="block text-sm font-medium leading-6 text-slate-900 dark:text-slate-200" for="email">
+                        Email address
+                    </label>
+<div class="mt-2 relative">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-symbols-outlined text-slate-400 text-[20px]">mail</span>
+</div>
+<input autocomplete="email" class="block w-full rounded-lg border-0 py-3 pl-10 text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6 dark:bg-slate-900 dark:ring-slate-700 dark:text-white dark:focus:ring-primary transition-all duration-200" id="email" name="email" placeholder="name@example.com" required="" type="email"/>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<label class="block text-sm font-medium leading-6 text-slate-900 dark:text-slate-200" for="password">
+                            Password
+                        </label>
+<div class="text-sm">
+<a class="font-medium text-primary hover:text-blue-500 transition-colors" href="#">Forgot password?</a>
+</div>
+</div>
+<div class="mt-2 relative">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-symbols-outlined text-slate-400 text-[20px]">lock</span>
+</div>
+<input autocomplete="current-password" class="block w-full rounded-lg border-0 py-3 pl-10 text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6 dark:bg-slate-900 dark:ring-slate-700 dark:text-white dark:focus:ring-primary transition-all duration-200" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+<div>
+<button class="flex w-full justify-center rounded-lg bg-primary px-3 py-3 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-200 items-center gap-2" type="submit">
+                        Sign in
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</form>
+<div class="mt-8">
+<div class="relative">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-slate-200 dark:border-slate-700"></div>
+</div>
+<div class="relative flex justify-center text-sm font-medium leading-6">
+<span class="bg-white dark:bg-slate-800 px-6 text-slate-500 dark:text-slate-400">Or continue with</span>
+</div>
+</div>
+<div class="mt-6 grid grid-cols-2 gap-4">
+<a class="flex w-full items-center justify-center gap-3 rounded-lg bg-white dark:bg-slate-700 px-3 py-2.5 text-sm font-semibold text-slate-900 dark:text-white shadow-sm ring-1 ring-inset ring-slate-300 dark:ring-slate-600 hover:bg-slate-50 dark:hover:bg-slate-600 transition-colors" href="#">
+<svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24">
+<path d="M12.0003 20.45c-2.228 0-4.1774-.7555-5.6795-2.029l2.2514-2.5936c.6548.5146 1.4883.8436 2.392.8436 2.149 0 3.7373-1.423 3.7373-3.6405 0-2.2177-1.5883-3.6406-3.7373-3.6406-1.5165 0-2.7303.882-3.3283 2.1485l-3.377-1.077c.9442-2.909 3.655-4.9965 6.8402-4.9965 4.027 0 7.2923 3.2652 7.2923 7.2923s-3.2652 7.6928-7.391 7.6928z" fill="currentColor"></path>
+</svg>
+<span class="text-sm font-medium">Google</span>
+</a>
+<a class="flex w-full items-center justify-center gap-3 rounded-lg bg-white dark:bg-slate-700 px-3 py-2.5 text-sm font-semibold text-slate-900 dark:text-white shadow-sm ring-1 ring-inset ring-slate-300 dark:ring-slate-600 hover:bg-slate-50 dark:hover:bg-slate-600 transition-colors" href="#">
+<svg aria-hidden="true" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+<path d="M13.6525 10.9668L12.5975 12.0228L13.6525 13.0788C15.4245 14.8508 15.4245 17.7128 13.6525 19.4848L19.4845 13.6528C21.2565 11.8808 21.2565 9.0188 19.4845 7.2468L13.6525 1.4148L12.5975 2.4708L13.6525 3.5268C14.8195 4.6938 14.8195 6.5778 13.6525 7.7448L11.2375 10.1598L9.1255 8.0478L10.1815 6.9918C11.3485 5.8248 11.3485 3.9408 10.1815 2.7738L16.0135 8.6058C17.7855 10.3778 17.7855 13.2398 16.0135 15.0118L10.1815 20.8438L9.1255 19.7878L11.2375 17.6758L13.6525 20.0908C14.8195 21.2578 14.8195 23.1418 13.6525 24.3088L18.4255 19.5358C21.9395 16.0218 21.9395 10.3238 18.4255 6.8098L13.6525 2.0368L13.6525 10.9668Z"></path>
+<path d="M5.57422 6.80957L10.3472 11.5826L5.57422 16.3556C2.06022 19.8696 2.06022 25.5676 5.57422 29.0816L10.3472 33.8546L11.4022 32.7986C10.2352 31.6316 10.2352 29.7476 11.4022 28.5806L13.8172 26.1656L15.9292 28.2776L14.8732 29.3336C13.7062 30.5006 13.7062 32.3846 14.8732 33.5516L9.04122 27.7196C7.26922 25.9476 7.26922 23.0856 9.04122 21.3136L14.8732 15.4816L15.9292 16.5376L13.8172 18.6496L11.4022 16.2346C10.2352 15.0676 10.2352 13.1836 11.4022 12.0166L6.62922 16.7896C3.11522 20.3036 3.11522 25.9996 6.62922 29.5136L11.4022 34.2866L11.4022 25.3576L12.4572 24.3016L11.4022 23.2456C9.63022 21.4736 9.63022 18.6116 11.4022 16.8396L5.57022 22.6716C3.79822 24.4436 3.79822 27.3056 5.57022 29.0776L11.4022 34.9096L12.4572 33.8536L11.4022 32.7976C10.2352 31.6306 10.2352 29.7466 11.4022 28.5796L13.8172 26.1646L15.9292 28.2766L14.8732 29.3326C13.7062 30.4996 13.7062 32.3836 14.8732 33.5506L10.1002 38.3236L5.57422 33.7976L5.57422 6.80957Z"></path>
+</svg>
+<span class="text-sm font-medium">Apple</span>
+</a>
+</div>
+</div>
+</div>
+<p class="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">
+            Don't have an account?
+            <a class="font-semibold leading-6 text-primary hover:text-blue-500 transition-colors" href="#">Create an account</a>
+</p>
+<footer class="mt-12">
+<div class="flex items-center justify-center gap-6 text-xs text-slate-400 dark:text-slate-500">
+<a class="hover:text-slate-600 dark:hover:text-slate-300 transition-colors" href="#">Help</a>
+<span class="h-1 w-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+<a class="hover:text-slate-600 dark:hover:text-slate-300 transition-colors" href="#">Privacy</a>
+<span class="h-1 w-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+<a class="hover:text-slate-600 dark:hover:text-slate-300 transition-colors" href="#">Terms</a>
+</div>
+</footer>
+</div>
+
+</body></html>

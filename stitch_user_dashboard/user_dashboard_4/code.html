@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dolphyx Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#136dec",
+              "background-light": "#f5f5f7", // Apple-like light gray
+              "background-dark": "#101822",
+              "surface-light": "#ffffff",
+              "surface-dark": "#1c242e",
+              "subtle-border": "#e5e5e5",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            boxShadow: {
+                'soft': '0 2px 8px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04)',
+                'card': '0 1px 3px rgba(0,0,0,0.05), 0 10px 15px -5px rgba(0,0,0,0.02)',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .apple-input {
+            transition: all 0.2s ease;
+        }
+        .apple-input:focus {
+            box-shadow: 0 0 0 4px rgba(19, 109, 236, 0.15);
+        }
+        .glass-sidebar {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#1d1d1f] dark:text-white min-h-screen flex overflow-hidden font-display antialiased">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col w-64 h-screen border-r border-subtle-border dark:border-[#2a3441] bg-surface-light/80 dark:bg-surface-dark/80 backdrop-blur-md fixed top-0 left-0 z-50">
+<!-- Logo Area -->
+<div class="p-6 flex items-center gap-3">
+<div class="h-10 w-10 rounded-xl bg-gradient-to-br from-primary to-blue-400 flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
+<span class="material-symbols-outlined !text-[24px]">school</span>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight text-[#1d1d1f] dark:text-white">Dolphyx</h1>
+<p class="text-xs text-gray-500 dark:text-gray-400 font-medium">AI Exercises</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 px-3 py-4 flex flex-col gap-1 overflow-y-auto">
+<div class="px-3 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Menu</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:text-primary font-medium transition-colors" href="#">
+<span class="material-symbols-outlined !text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined !text-[20px] group-hover:text-[#1d1d1f] dark:group-hover:text-white transition-colors">menu_book</span>
+<span>My Exercises</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined !text-[20px] group-hover:text-[#1d1d1f] dark:group-hover:text-white transition-colors">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined !text-[20px] group-hover:text-[#1d1d1f] dark:group-hover:text-white transition-colors">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<!-- User Profile (Bottom) -->
+<div class="p-4 border-t border-subtle-border dark:border-[#2a3441]">
+<div class="flex items-center gap-3 p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer transition-colors">
+<div class="h-10 w-10 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden border border-white dark:border-gray-600 shadow-sm">
+<img alt="User Profile" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkudmX9x9l1sULAJjbLUXmm4wCJVD5wE5UDrUrcb4sT_n7lm9SgQzA5NGZrXePWPz7sOev7tIm96vmbeVZL12IqR2JJJGRZURRaHHvPxzdKo_xyDqi7Wb-IvHIXDnUiqcG2BWY-DJHQS84nPXWut4vrH01JM2hAhEYJU8Ju-VphMsVhvXXIzk_fTXC13rb4-j9Q0MrrUUofYFnLtxiDlMqKvyMTUeJnSzx2zKmxM98EmMKvPS2uakAa_GfIME8IzpC6d4M7K1hDU4"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold text-[#1d1d1f] dark:text-white truncate">Alex Morgan</p>
+<p class="text-xs text-gray-500 dark:text-gray-400 truncate">alex.m@dolphyx.ai</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 !text-[18px]">expand_more</span>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-64 h-screen overflow-y-auto bg-background-light dark:bg-background-dark">
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-xl border-b border-transparent dark:border-[#2a3441] px-8 py-5 flex items-center justify-between">
+<h2 class="text-2xl font-bold tracking-tight text-[#1d1d1f] dark:text-white">Dashboard</h2>
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Button -->
+<button class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="relative hidden sm:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 material-symbols-outlined !text-[18px]">search</span>
+<input class="pl-10 pr-4 py-2 w-64 bg-white dark:bg-[#1c242e] border-none rounded-lg text-sm shadow-sm apple-input focus:ring-0 text-[#1d1d1f] dark:text-white placeholder-gray-400" placeholder="Search exercises..." type="text"/>
+</div>
+<button class="p-2 rounded-full bg-white dark:bg-[#1c242e] text-gray-600 dark:text-gray-300 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors relative">
+<span class="material-symbols-outlined !text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 h-2 w-2 bg-red-500 rounded-full border-2 border-white dark:border-[#1c242e]"></span>
+</button>
+</div>
+</header>
+<div class="px-8 py-6 max-w-7xl mx-auto space-y-8 pb-20">
+<!-- Welcome Section -->
+<div class="flex flex-col gap-1">
+<h3 class="text-xl font-medium text-gray-500 dark:text-gray-400">Welcome back, Alex.</h3>
+<p class="text-3xl font-bold text-[#1d1d1f] dark:text-white tracking-tight">Ready to learn something new today?</p>
+</div>
+<!-- Quick Generate Card -->
+<div class="w-full bg-white dark:bg-[#1c242e] rounded-2xl shadow-soft p-1 overflow-hidden relative group">
+<div class="absolute inset-0 bg-gradient-to-r from-blue-50/50 to-indigo-50/50 dark:from-blue-900/10 dark:to-indigo-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="relative p-6 sm:p-10 flex flex-col md:flex-row gap-8 items-center justify-between z-10">
+<div class="flex flex-col gap-4 max-w-2xl w-full">
+<div class="flex items-center gap-2 text-primary font-semibold text-sm uppercase tracking-wider">
+<span class="material-symbols-outlined !text-[18px]">auto_awesome</span>
+<span>AI Generator</span>
+</div>
+<h2 class="text-3xl sm:text-4xl font-bold text-[#1d1d1f] dark:text-white tracking-tight">Quick Generate</h2>
+<p class="text-gray-500 dark:text-gray-400 text-lg">Instantly create a personalized exercise set. Just type a topic or paste your notes.</p>
+<div class="mt-4 relative w-full flex items-center shadow-lg shadow-blue-500/5 rounded-xl bg-background-light dark:bg-black/20 p-1">
+<div class="pl-4 text-gray-400">
+<span class="material-symbols-outlined">magic_button</span>
+</div>
+<input class="w-full bg-transparent border-none focus:ring-0 text-lg px-4 py-3 text-[#1d1d1f] dark:text-white placeholder-gray-400 apple-input" placeholder="e.g. Calculus derivatives, French Revolution timeline..." type="text"/>
+<button class="bg-primary hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold shadow-md transition-all active:scale-95 flex items-center gap-2">
+<span>Generate</span>
+<span class="material-symbols-outlined !text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Decorative Graphic -->
+<div class="hidden lg:block relative h-48 w-48 shrink-0">
+<div class="absolute inset-0 bg-gradient-to-tr from-blue-200 to-indigo-200 dark:from-blue-800 dark:to-indigo-800 rounded-full opacity-20 blur-3xl animate-pulse"></div>
+<div class="relative h-full w-full bg-gradient-to-br from-white to-blue-50 dark:from-[#2a3441] dark:to-[#1c242e] rounded-2xl shadow-xl flex items-center justify-center border border-white/50 dark:border-white/10">
+<span class="material-symbols-outlined !text-[64px] text-primary">psychology</span>
+</div>
+<!-- Floating Elements -->
+<div class="absolute -top-4 -right-4 bg-white dark:bg-[#2a3441] p-3 rounded-xl shadow-lg animate-bounce" style="animation-duration: 3s;">
+<span class="material-symbols-outlined text-green-500">check_circle</span>
+</div>
+<div class="absolute -bottom-4 -left-4 bg-white dark:bg-[#2a3441] p-3 rounded-xl shadow-lg animate-bounce" style="animation-delay: 1.5s; animation-duration: 4s;">
+<span class="material-symbols-outlined text-orange-500">lightbulb</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity Section -->
+<div class="space-y-5">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-xl font-bold text-[#1d1d1f] dark:text-white tracking-tight">Recent Exercises</h3>
+<a class="text-sm font-medium text-primary hover:text-blue-600 flex items-center gap-1 transition-colors" href="#">
+                        View All
+                        <span class="material-symbols-outlined !text-[16px]">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="group bg-white dark:bg-[#1c242e] rounded-xl p-5 shadow-card hover:shadow-soft transition-all duration-300 border border-transparent hover:border-blue-100 dark:hover:border-blue-900 cursor-pointer flex flex-col h-full">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2.5 rounded-lg bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined">calculate</span>
+</div>
+<span class="text-xs font-medium px-2.5 py-1 rounded-full bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 border border-green-100 dark:border-green-900/30">Completed</span>
+</div>
+<h4 class="text-lg font-bold text-[#1d1d1f] dark:text-white mb-1 group-hover:text-primary transition-colors">Linear Algebra Basics</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400 mb-6 line-clamp-2">Vector spaces, linear transformations, and matrices operations review.</p>
+<div class="mt-auto pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between">
+<div class="flex items-center gap-2 text-xs text-gray-400 font-medium">
+<span class="material-symbols-outlined !text-[14px]">schedule</span>
+                                2h ago
+                            </div>
+<div class="flex -space-x-2">
+<div class="h-6 w-6 rounded-full bg-gray-100 dark:bg-gray-700 border border-white dark:border-[#1c242e] flex items-center justify-center text-[10px] font-bold text-gray-500">A+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-white dark:bg-[#1c242e] rounded-xl p-5 shadow-card hover:shadow-soft transition-all duration-300 border border-transparent hover:border-blue-100 dark:hover:border-blue-900 cursor-pointer flex flex-col h-full">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2.5 rounded-lg bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined">science</span>
+</div>
+<span class="text-xs font-medium px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 border border-blue-100 dark:border-blue-900/30">In Progress</span>
+</div>
+<h4 class="text-lg font-bold text-[#1d1d1f] dark:text-white mb-1 group-hover:text-primary transition-colors">Organic Chemistry II</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400 mb-6 line-clamp-2">Reaction mechanisms involving carbonyl compounds.</p>
+<div class="w-full bg-gray-100 dark:bg-gray-700 h-1.5 rounded-full mb-4 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full" style="width: 65%"></div>
+</div>
+<div class="mt-auto pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between">
+<div class="flex items-center gap-2 text-xs text-gray-400 font-medium">
+<span class="material-symbols-outlined !text-[14px]">schedule</span>
+                                1d ago
+                            </div>
+<button class="text-xs font-bold text-primary hover:underline">Resume</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group bg-white dark:bg-[#1c242e] rounded-xl p-5 shadow-card hover:shadow-soft transition-all duration-300 border border-transparent hover:border-blue-100 dark:hover:border-blue-900 cursor-pointer flex flex-col h-full">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined">public</span>
+</div>
+<span class="text-xs font-medium px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-600">Draft</span>
+</div>
+<h4 class="text-lg font-bold text-[#1d1d1f] dark:text-white mb-1 group-hover:text-primary transition-colors">European History 1900s</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400 mb-6 line-clamp-2">Key events leading up to World War I.</p>
+<div class="mt-auto pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between">
+<div class="flex items-center gap-2 text-xs text-gray-400 font-medium">
+<span class="material-symbols-outlined !text-[14px]">schedule</span>
+                                3d ago
+                            </div>
+<button class="text-xs font-bold text-gray-500 hover:text-[#1d1d1f] dark:hover:text-white transition-colors">Edit</button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group bg-white dark:bg-[#1c242e] rounded-xl p-5 shadow-card hover:shadow-soft transition-all duration-300 border border-transparent hover:border-blue-100 dark:hover:border-blue-900 cursor-pointer flex flex-col h-full border-dashed border-2 !border-gray-200 dark:!border-gray-700 hover:!border-primary dark:hover:!border-primary bg-transparent dark:bg-transparent">
+<div class="flex-1 flex flex-col items-center justify-center text-center py-6">
+<div class="h-12 w-12 rounded-full bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-400 group-hover:bg-blue-50 dark:group-hover:bg-blue-900/20 group-hover:text-primary transition-all mb-3">
+<span class="material-symbols-outlined">add</span>
+</div>
+<h4 class="text-base font-bold text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">Create New</h4>
+<p class="text-xs text-gray-400 mt-1">Start from scratch</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats / Insights Row -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Stats Card -->
+<div class="bg-white dark:bg-[#1c242e] rounded-xl p-6 shadow-card">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-[#1d1d1f] dark:text-white tracking-tight">Weekly Progress</h3>
+<div class="flex gap-2">
+<button class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-400 hover:text-gray-600 transition-colors"><span class="material-symbols-outlined !text-[20px]">chevron_left</span></button>
+<button class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-400 hover:text-gray-600 transition-colors"><span class="material-symbols-outlined !text-[20px]">chevron_right</span></button>
+</div>
+</div>
+<div class="flex items-end justify-between h-40 gap-2">
+<!-- Bar 1 -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-gray-100 dark:bg-gray-800 rounded-t-lg relative h-32 overflow-hidden">
+<div class="absolute bottom-0 left-0 right-0 bg-primary/20 group-hover:bg-primary/30 transition-colors h-[40%]"></div>
+</div>
+<span class="text-xs text-gray-400 font-medium">Mon</span>
+</div>
+<!-- Bar 2 -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-gray-100 dark:bg-gray-800 rounded-t-lg relative h-32 overflow-hidden">
+<div class="absolute bottom-0 left-0 right-0 bg-primary/40 group-hover:bg-primary/50 transition-colors h-[65%]"></div>
+</div>
+<span class="text-xs text-gray-400 font-medium">Tue</span>
+</div>
+<!-- Bar 3 -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-gray-100 dark:bg-gray-800 rounded-t-lg relative h-32 overflow-hidden">
+<div class="absolute bottom-0 left-0 right-0 bg-primary group-hover:bg-blue-600 transition-colors h-[85%]"></div>
+</div>
+<span class="text-xs text-[#1d1d1f] dark:text-white font-bold">Wed</span>
+</div>
+<!-- Bar 4 -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-gray-100 dark:bg-gray-800 rounded-t-lg relative h-32 overflow-hidden">
+<div class="absolute bottom-0 left-0 right-0 bg-primary/20 group-hover:bg-primary/30 transition-colors h-[30%]"></div>
+</div>
+<span class="text-xs text-gray-400 font-medium">Thu</span>
+</div>
+<!-- Bar 5 -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-gray-100 dark:bg-gray-800 rounded-t-lg relative h-32 overflow-hidden">
+<div class="absolute bottom-0 left-0 right-0 bg-gray-200 dark:bg-gray-700 h-[0%]"></div> <!-- Empty -->
+</div>
+<span class="text-xs text-gray-400 font-medium">Fri</span>
+</div>
+</div>
+</div>
+<!-- Learning Plan Card -->
+<div class="bg-white dark:bg-[#1c242e] rounded-xl p-6 shadow-card flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 p-3 opacity-10">
+<span class="material-symbols-outlined !text-[120px]">flag</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400">Exam Prep</span>
+</div>
+<h3 class="text-lg font-bold text-[#1d1d1f] dark:text-white tracking-tight mb-2">Finals Preparation</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400 mb-6 w-3/4">Your customized plan to master Algebra and Chemistry before the finals week.</p>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-green-500 !text-[20px]">check_circle</span>
+<span class="text-sm text-gray-600 dark:text-gray-300 line-through decoration-gray-400">Review Algebra derivatives</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="h-5 w-5 rounded-full border-2 border-primary flex items-center justify-center">
+<div class="h-2.5 w-2.5 bg-primary rounded-full"></div>
+</div>
+<span class="text-sm font-medium text-[#1d1d1f] dark:text-white">Practice Chemical Bonds</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="h-5 w-5 rounded-full border-2 border-gray-300 dark:border-gray-600"></div>
+<span class="text-sm text-gray-600 dark:text-gray-400">Mock Test: History</span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
+<button class="w-full py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-sm font-semibold text-[#1d1d1f] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">Manage Plan</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dolphyx - Community Templates</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#1a1b1f",
+                    "on-secondary-container": "#626267",
+                    "on-primary-container": "#fbf9ff",
+                    "tertiary-container": "#c44e00",
+                    "surface-tint": "#0059c7",
+                    "on-primary-fixed-variant": "#004299",
+                    "on-secondary-fixed-variant": "#46464b",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#d9e2ff",
+                    "on-surface": "#191b23",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb695",
+                    "surface-container-low": "#f2f3fe",
+                    "tertiary": "#9c3d00",
+                    "secondary": "#5e5e63",
+                    "on-surface-variant": "#424754",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#c7c6cb",
+                    "primary-container": "#136dec",
+                    "outline": "#727786",
+                    "on-tertiary-fixed": "#351000",
+                    "on-tertiary": "#ffffff",
+                    "primary": "#0055c0",
+                    "surface-container-highest": "#e1e2ed",
+                    "error": "#ba1a1a",
+                    "surface-container": "#ecedf8",
+                    "secondary-container": "#e0dfe4",
+                    "on-tertiary-fixed-variant": "#7c2e00",
+                    "secondary-fixed": "#e3e2e7",
+                    "tertiary-fixed": "#ffdbcc",
+                    "on-primary-fixed": "#001944",
+                    "surface-variant": "#e1e2ed",
+                    "inverse-on-surface": "#eff0fb",
+                    "background": "#faf8ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#faf8ff",
+                    "surface": "#faf8ff",
+                    "on-tertiary-container": "#fff9f8",
+                    "surface-container-high": "#e6e7f2",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#c2c6d7",
+                    "on-background": "#191b23",
+                    "inverse-surface": "#2e3038",
+                    "surface-dim": "#d8d9e4",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#afc6ff",
+                    "primary-fixed-dim": "#afc6ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "1.5rem",
+                    "stack-sm": "0.75rem",
+                    "container-max": "980px",
+                    "stack-md": "1.5rem",
+                    "section-padding-y": "6rem",
+                    "stack-lg": "2.5rem"
+            },
+            "fontFamily": {
+                    "body-xl": [
+                            "League Spartan"
+                    ],
+                    "body-md": [
+                            "League Spartan"
+                    ],
+                    "headline-lg": [
+                            "League Spartan"
+                    ],
+                    "display-xl": [
+                            "League Spartan"
+                    ],
+                    "label-sm": [
+                            "League Spartan"
+                    ],
+                    "display-2xl": [
+                            "League Spartan"
+                    ]
+            },
+            "fontSize": {
+                    "body-xl": [
+                            "20px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-xl": [
+                            "72px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.03em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-2xl": [
+                            "96px",
+                            {
+                                    "lineHeight": "1.05",
+                                    "letterSpacing": "-0.04em",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+        },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 border-b border-slate-200/50 bg-white/80 backdrop-blur-[20px] shadow-sm">
+<div class="max-w-[980px] mx-auto flex justify-between items-center h-20 px-8">
+<div class="text-2xl font-black text-slate-900 font-['League_Spartan'] font-medium tracking-tight">Dolphyx</div>
+<nav class="hidden md:flex gap-8 items-center h-full">
+<a class="text-slate-500 font-['League_Spartan'] font-medium tracking-tight hover:text-blue-500 hover:scale-105 transition-all duration-200" href="#">Tutor</a>
+<a class="text-blue-600 border-b-2 border-blue-600 pb-1 font-['League_Spartan'] font-medium tracking-tight h-full flex items-center mt-[2px]" href="#">Library</a>
+<a class="text-slate-500 font-['League_Spartan'] font-medium tracking-tight hover:text-blue-500 hover:scale-105 transition-all duration-200" href="#">Analytics</a>
+<a class="text-slate-500 font-['League_Spartan'] font-medium tracking-tight hover:text-blue-500 hover:scale-105 transition-all duration-200" href="#">API</a>
+</nav>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="hover:scale-105 transition-transform"><span class="material-symbols-outlined text-slate-500">notifications</span></button>
+<button class="hover:scale-105 transition-transform"><span class="material-symbols-outlined text-slate-500">account_circle</span></button>
+</div>
+<button class="bg-blue-600 text-white px-5 py-2.5 rounded-full font-['League_Spartan'] font-medium tracking-tight hover:scale-105 active:scale-95 transition-all duration-200 shadow-sm">Get Started</button>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-section-padding-y">
+<div class="max-w-container-max mx-auto px-8 flex flex-col gap-section-padding-y">
+<!-- Hero Section -->
+<section class="flex flex-col items-center text-center gap-stack-lg max-w-3xl mx-auto">
+<div class="flex flex-col gap-stack-sm items-center">
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-3 py-1 rounded-full uppercase tracking-widest">Discovery Hub</span>
+<h1 class="font-display-xl text-display-xl text-on-surface">Community Templates</h1>
+<p class="font-body-xl text-body-xl text-on-surface-variant max-w-2xl mt-4">Browse, adapt, and deploy high-fidelity curriculum engineering prompts crafted by educators worldwide.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-full font-body-md text-body-md font-semibold hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20 flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+                        Share Template
+                    </button>
+<button class="bg-surface-container text-on-surface px-8 py-4 rounded-full font-body-md text-body-md font-semibold hover:bg-surface-container-high transition-colors flex items-center gap-2 group">
+                        Explore Guidelines
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Search & Filters -->
+<section class="flex flex-col gap-stack-md relative z-10">
+<div class="relative w-full shadow-2xl shadow-surface-tint/5 rounded-full">
+<span class="material-symbols-outlined absolute left-6 top-1/2 -translate-y-1/2 text-outline text-[28px]">search</span>
+<input class="w-full bg-surface-container-lowest border-outline-variant/30 border-2 rounded-full py-5 pl-16 pr-6 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none placeholder:text-outline/70" placeholder="Search prompts, subjects, or pedagogical styles..." type="text"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 bg-surface-container-high hover:bg-surface-dim p-2 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">tune</span>
+</button>
+</div>
+<div class="flex flex-wrap gap-3 items-center justify-center">
+<button class="bg-primary text-on-primary font-label-sm text-label-sm px-4 py-2 rounded-full uppercase tracking-wider shadow-sm">All</button>
+<button class="bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-4 py-2 rounded-full uppercase tracking-wider transition-colors">STEM</button>
+<button class="bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-4 py-2 rounded-full uppercase tracking-wider transition-colors">Humanities</button>
+<button class="bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-4 py-2 rounded-full uppercase tracking-wider transition-colors">Grade 9-12</button>
+<button class="bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-4 py-2 rounded-full uppercase tracking-wider transition-colors">Socratic Method</button>
+</div>
+</section>
+<!-- Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<!-- Featured Card (2 cols) -->
+<div class="md:col-span-2 bg-surface-container-lowest rounded-xl border border-outline-variant/50 p-8 flex flex-col justify-between gap-8 group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4"></div>
+<div class="flex flex-col gap-4 relative z-10">
+<div class="flex justify-between items-start">
+<div class="flex gap-2 flex-wrap">
+<span class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-3 py-1 rounded-full uppercase">Physics</span>
+<span class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm px-3 py-1 rounded-full uppercase">Grade 11</span>
+</div>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.9</span>
+</div>
+</div>
+<h3 class="font-headline-lg text-[32px] leading-tight text-on-surface">Socratic Kinematics Tutor</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">An advanced persona prompt that guides students through 1D kinematics problems strictly using the Socratic method, refusing to give direct answers.</p>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant/30 pt-4 relative z-10">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="font-label-sm text-label-sm text-on-secondary-container">ES</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">By Elena S.</span>
+</div>
+<button class="text-primary font-label-sm text-label-sm uppercase tracking-wider group-hover:underline flex items-center gap-1">
+                            View Template <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Standard Card -->
+<div class="col-span-1 md:col-span-2 bg-surface-container-lowest rounded-xl border border-outline-variant/50 p-6 flex flex-col justify-between gap-6 group hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<span class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm px-3 py-1 rounded-full uppercase">Literature</span>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.8</span>
+</div>
+</div>
+<h3 class="font-body-xl text-body-xl text-on-surface font-semibold">Creative Writing World-Builder</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Interactive prompt framework for helping students establish deep, logical magic systems.</p>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant/30 pt-4">
+<span class="font-label-sm text-label-sm text-outline">By Marcus T.</span>
+<button class="text-primary hover:bg-primary-container p-2 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">bookmark_add</span>
+</button>
+</div>
+</div>
+<!-- Standard Card -->
+<div class="col-span-1 md:col-span-2 bg-surface-container-lowest rounded-xl border border-outline-variant/50 p-6 flex flex-col justify-between gap-6 group hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<span class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm px-3 py-1 rounded-full uppercase">History</span>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.7</span>
+</div>
+</div>
+<h3 class="font-body-xl text-body-xl text-on-surface font-semibold">Historical Debate Simulator</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Acts as a historical figure for students to cross-examine based on primary source texts.</p>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant/30 pt-4">
+<span class="font-label-sm text-label-sm text-outline">By Dr. Lin</span>
+<button class="text-primary hover:bg-primary-container p-2 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">bookmark_add</span>
+</button>
+</div>
+</div>
+<!-- Standard Card -->
+<div class="col-span-1 md:col-span-2 bg-surface-container-lowest rounded-xl border border-outline-variant/50 p-6 flex flex-col justify-between gap-6 group hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<span class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm px-3 py-1 rounded-full uppercase">Computer Science</span>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">5.0</span>
+</div>
+</div>
+<h3 class="font-body-xl text-body-xl text-on-surface font-semibold">Python Error Detective</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Guides novice programmers through identifying syntax and logic errors without writing code for them.</p>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant/30 pt-4">
+<span class="font-label-sm text-label-sm text-outline">By Sarah J.</span>
+<button class="text-primary hover:bg-primary-container p-2 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">bookmark_add</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-200 bg-[#fbfbfd]">
+<div class="max-w-[980px] mx-auto py-16 px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="font-bold text-slate-900 font-['League_Spartan'] text-sm tracking-wide">
+                © 2024 Dolphyx curriculum engineering.
+            </div>
+<nav class="flex gap-6">
+<a class="text-slate-500 font-['League_Spartan'] text-sm tracking-wide hover:text-blue-500 transition-opacity" href="#">Documentation</a>
+<a class="text-slate-500 font-['League_Spartan'] text-sm tracking-wide hover:text-blue-500 transition-opacity" href="#">Privacy</a>
+<a class="text-slate-500 font-['League_Spartan'] text-sm tracking-wide hover:text-blue-500 transition-opacity" href="#">API Status</a>
+<a class="text-slate-500 font-['League_Spartan'] text-sm tracking-wide hover:text-blue-500 transition-opacity" href="#">Community</a>
+</nav>
+</div>
+</footer>
+</body></html>
